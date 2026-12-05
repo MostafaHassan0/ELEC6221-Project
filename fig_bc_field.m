@@ -17,6 +17,8 @@ names   = {'A (SHBT)', 'E (abrupt DHBT)', 'F (graded DHBT)'};
 col = [0 0 0; 0 0.45 0.74; 0.85 0.33 0.10];
 
 figure('Units', 'centimeters', 'Position', [2 2 8.8 12]);
+ax1 = subplot(2, 1, 1); hold on; box on;
+ax2 = subplot(2, 1, 2); hold on; box on;
 for k = 1:3
     I = zeros(size(Vs));
     for n = 1:numel(Vs)
@@ -29,45 +31,45 @@ for k = 1:3
         E = abs(S.F(in));
         I(n) = trapz(S.x(in)*1e-7, A.*E.^7);
         if Vs(n) == Vplot                 % panel (a)
-            subplot(2, 1, 1); hold on; box on;
             keep = S.x >= -20 & S.x <= P.Wc - xcut;
-            plot(S.x(keep), abs(S.F(keep))/1e3, '-', 'Color', col(k,:), 'LineWidth', 1.2);
+            plot(ax1, S.x(keep), abs(S.F(keep))/1e3, '-', 'Color', col(k,:), 'LineWidth', 1.2, 'Tag', 'curve');
         end
     end
     BVCBO = interp1(log(I), Vs, 0);
     BVCEO = interp1(log(I), Vs, log(1/(beta + 1)));
     fprintf('%-16s BVCBO = %5.1f V   BVCEO = %4.1f V\n', names{k}, BVCBO, BVCEO);
-    subplot(2, 1, 2); hold on; box on;
-    semilogy(Vs, I, '-', 'Color', col(k,:), 'LineWidth', 1.2);
-    semilogy(BVCBO, 1, 'o', 'Color', col(k,:), 'MarkerSize', 4);
-    semilogy(BVCEO, 1/(beta + 1), 's', 'Color', col(k,:), 'MarkerSize', 4);
+    plot(ax2, Vs, I, '-', 'Color', col(k,:), 'LineWidth', 1.2, 'Tag', 'curve');
+    plot(ax2, BVCBO, 1, 'o', 'Color', col(k,:), 'MarkerSize', 4, 'Tag', 'mark');
+    plot(ax2, BVCEO, 1/(beta + 1), 's', 'Color', col(k,:), 'MarkerSize', 4, 'Tag', 'mark');
     lab{k} = sprintf('%s: BV_{CEO} = %.1f V, BV_{CBO} = %.1f V', designs{k}, BVCEO, BVCBO);
 end
 
-subplot(2, 1, 1);
-plot([0 0], [0 250], ':', 'Color', [0.6 0.6 0.6]);
-plot([P.wg P.wg], [0 250], ':', 'Color', [0.6 0.6 0.6]);
+axes(ax1);
+plot([0 0], [0 250], ':', 'Color', [0.6 0.6 0.6], 'Tag', 'guide');
+plot([P.wg P.wg], [0 250], ':', 'Color', [0.6 0.6 0.6], 'Tag', 'guide');
 xlim([-20 P.Wc]); ylim([0 250]);
 xlabel('Position from the base-collector junction (nm)');
 ylabel('|E| (kV/cm)');
 title(sprintf('(a) Field at V_{CB} = %g V', Vplot), 'FontWeight', 'normal', 'FontSize', 8);
-legend(names, 'Location', 'northeast', 'FontSize', 6);
 set(gca, 'FontSize', 8);
 
-subplot(2, 1, 2);
+axes(ax2);
 set(gca, 'YScale', 'log');
-plot([0 20], [1 1], 'k:');
-plot([0 20], [1 1]/(beta + 1), 'k:');
+plot([0 20], [1 1], 'k:', 'Tag', 'guide');
+plot([0 20], [1 1]/(beta + 1), 'k:', 'Tag', 'guide');
 text(0.3, 1.6, 'BV_{CBO}: integral = 1', 'FontSize', 6);
 text(10.3, 1.6/(beta + 1), sprintf('BV_{CEO}: integral = 1/(\\beta+1), \\beta = %d', beta), 'FontSize', 6);
 xlim([0 20]); ylim([1e-4 10]);
 xlabel('V_{CB} (V)');
 ylabel('Ionisation integral');
 title('(b) Ionisation integral', 'FontWeight', 'normal', 'FontSize', 8);
-lines = findobj(gca, 'Type', 'line', 'LineStyle', '-');
-legend(flipud(lines), lab, 'Location', 'southeast', 'FontSize', 5);
 set(gca, 'FontSize', 8);
 
+% keep only the lines this script drew: anything else that reached these axes
+% (for example from another open app or figure) is removed before printing
+L = findobj(gcf, 'Type', 'line'); t = get(L, 'Tag'); if ~iscell(t), t = {t}; end
+delete(L(~ismember(t, {'curve', 'mark', 'guide'})));
+legend(flipud(findobj(ax1, 'Tag', 'curve')), names, 'Location', 'northeast', 'FontSize', 6);
+legend(flipud(findobj(ax2, 'Tag', 'curve')), lab, 'Location', 'southeast', 'FontSize', 5);
+
 set(gcf, 'PaperUnits', 'centimeters', 'PaperSize', [8.8 12], 'PaperPosition', [0 0 8.8 12]);
-print('-dpdf', '-r300', '../figures/fig_bc_field.pdf');
-print('-dpng', '-r300', '../figures/fig_bc_field.png');
