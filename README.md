@@ -1,10 +1,25 @@
 # ELEC6221-Project [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=MostafaHassan0/ELEC6221-Project)
 ## InP/InGaAs SHBT vs DHBT
 
-hbt_params.m holds the material parameters and the layer stack. hbt_bands.m solves (2) for one design at one bias. <br>
-fig_bc_junction.m draws Fig. 1 and prints Table II, grade_composition.m prints Table B1, bv_table.m computes Table III, kirk_grade_check.m runs the check of Section V-B, fig_bc_field.m draws Fig. 2, fig_kirk_grade.m draws Fig. 4 and fig_structures.m draws Fig. G1.
+hbt_params.m         material parameters and layer stack (function)
 
+hbt_bands.m          1-D Poisson solver, Boltzmann statistics (function)
 
+fig_bc_junction.m    Fig. 1 and Table II
+
+grade_composition.m  Table B1
+
+bv_table.m           Table III (breakdown voltages)
+
+kirk_grade_check.m   Section V-B and Table K1
+
+fig_bc_field.m       Fig. 2
+
+fig_kirk_grade.m     Fig. 4
+
+fig_structures.m     Fig. G1
+
+hbt_params.m holds the material parameters and the layer stack. hbt_bands.m solves (2) for one design at one bias.<br>fig_bc_junction.m draws Fig. 1 and prints Table II, grade_composition.m prints Table B1, bv_table.m computes Table III, kirk_grade_check.m runs the check of Section V-B, fig_bc_field.m draws Fig. 2, fig_kirk_grade.m draws Fig. 4 and fig_structures.m draws Fig. G1.
 
 ## References
 
