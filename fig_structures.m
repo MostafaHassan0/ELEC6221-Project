@@ -65,5 +65,3 @@ text(3*w + 2*gap, yl + 0.15, 'Layer heights not to scale', 'FontSize', 8, ...
      'FontAngle', 'italic', 'HorizontalAlignment', 'right');
 xlim([-0.1 3*w + 2*gap + 0.1]); ylim([-0.9 9.7]);
 set(gcf, 'PaperUnits', 'centimeters', 'PaperSize', [18 9], 'PaperPosition', [0 0 18 9]);
-print('-dpdf', '-r300', '../figures/fig_structures.pdf');
-print('-dpng', '-r300', '../figures/fig_structures.png');
