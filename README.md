@@ -1,4 +1,4 @@
-# ELEC6221-Project
+# ELEC6221-Project [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=MostafaHassan0/ELEC6221-Project)
 ## InP/InGaAs SHBT vs DHBT
 
 hbt_params.m holds the material parameters and the layer stack. hbt_bands.m solves (2) for one design at one bias. <br>
